@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>主板报价表（按芯片组分组）</title>
 <script src="boardData.js"></script>
 <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -12,7 +12,7 @@ body{
   background:#f0f2f5;
   padding:20px;
   margin:0; 
-  height:100vh; 
+  min-height:100vh; 
   box-sizing:border-box;
 }
 .split-container{
@@ -21,7 +21,7 @@ body{
   flex-wrap:wrap;
   max-width:100%; 
   margin:0 auto;
-  height:calc(100vh - 40px); 
+  min-height:calc(100vh - 40px); 
 }
 .board-module{
   flex:1;
@@ -43,17 +43,18 @@ body{
   line-height:22px;
   box-sizing:border-box;
 }
-/* 表格滚动容器 - 隐藏横向滚动，仅保留垂直滚动 */
+/* 表格滚动容器 - PC端隐藏横向滚动，移动端允许横向滚动 */
 .table-scroll {
   height:calc(100% - 46px);
   overflow-y:auto;  
-  overflow-x:hidden; 
+  overflow-x:auto; /* 移动端允许横向滚动表格 */
 }
 .param-table{
   width:100%;
   border-collapse:collapse;
   font-size:12px;
-  table-layout:fixed; /* 固定列宽，确保无横向滚动 */
+  table-layout:fixed; /* 固定列宽，确保结构稳定 */
+  min-width: 880px; /* 表格最小宽度，移动端触发横向滚动 */
 }
 /* 表头样式：允许换行 + 垂直居中 */
 .param-table th{
@@ -153,6 +154,77 @@ body{
 /* 字体样式4 */
 .font-style4 {
   color:green;
+}
+
+/* 移动端适配媒体查询 (屏幕宽度≤768px) */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+    min-height: 100vh;
+  }
+  .split-container {
+    flex-direction: column; /* 垂直排列模块 */
+    gap: 15px;
+  }
+  .board-module {
+    min-width: 100%; /* 模块宽度100% */
+    height: auto; /* 高度自适应 */
+    min-height: 400px; /* 最小高度保证显示 */
+  }
+  .module-title {
+    padding: 10px;
+    height: auto;
+    font-size: 16px;
+  }
+  .table-scroll {
+    height: calc(100vh - 120px); /* 滚动容器高度适配 */
+    -webkit-overflow-scrolling: touch; /* 移动端顺滑滚动 */
+  }
+  .param-table {
+    font-size: 11px; /* 缩小字体适配 */
+    min-width: 700px; /* 降低表格最小宽度 */
+  }
+  /* 调整列宽适配移动端 */
+  .model-col {
+    width: 150px;
+    padding-left: 4px;
+  }
+  .spec-col {
+    width: 140px;
+  }
+  .alias-col {
+    width: 70px;
+  }
+  .minQty-col {
+    width: 35px;
+  }
+  .fiveNum-col {
+    width: 55px;
+  }
+  .param-table th, .param-table td {
+    padding: 5px 2px; /* 减少内边距 */
+  }
+  /* 复制提示框适配 */
+  .copy-toast {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+/* 平板适配 (768px < 宽度 ≤ 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .split-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .board-module {
+    min-width: 100%;
+    height: auto;
+    min-height: 500px;
+  }
+  .table-scroll {
+    height: calc(100vh - 100px);
+  }
 }
 </style>
 </head>
